@@ -1,0 +1,8 @@
+fastapi
+pydantic
+uvicorn
+nba_api
+pandas
+numpy
+scikit-learn
+matplotlib
