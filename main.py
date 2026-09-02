@@ -22,6 +22,33 @@ AE_df.PTS -> points (last 5, last 10)
 AE_df.MATCHUP -> home/away
 """
 
+#conisder home/away matchups
+
+home_or_away = np.empty([len(AE_df)])
+
+for i in range(len(AE_df)):
+    if "@" in AE_df.MATCHUP.iloc[::-1].iloc[i]:
+        home_or_away[i] = 0
+    else:
+        home_or_away[i] = 1
+
+home_or_away_test = np.empty([len(AE_df) - 5])
+for i in range(5, len(AE_df)):
+    home_or_away_test[i-5] = home_or_away[i]
+#consider time between games
+
+AE_df.GAME_DATE = pd.to_datetime(AE_df.GAME_DATE)
+
+time_between_games = np.empty([len(AE_df) - 1])
+
+for i in range (1, len(AE_df)):
+    difference = AE_df.GAME_DATE.iloc[::-1].iloc[i] - AE_df.GAME_DATE.iloc[::-1].iloc[i-1]
+    time_between_games[i-1] = difference.days
+
+time_between_games_test = np.empty([len(AE_df) - 5])
+for i in range(5, len(AE_df)):
+    time_between_games_test[i-5] = time_between_games[i-1]
+
 #find rolling avg of last 5
 #create a numpy array for the ppg for last 5 games
 avg_last_5 = np.empty([len(AE_df) - 5])
@@ -35,10 +62,12 @@ pts = np.empty([len(AE_df) - 5])
 for j in range(5, len(AE_df)):
     pts[j-5] = AE_df.PTS.iloc[::-1].iloc[j]
 
-print(pts)
-print(avg_last_5)
 
-x = avg_last_5.reshape(-1, 1)
+x = pd.DataFrame({
+    "last_5_ppg": avg_last_5,
+    "time_between_games": time_between_games_test,
+    "home_or_away": home_or_away_test
+})
 
 x_train, x_test, y_train, y_test = train_test_split(
     x,
