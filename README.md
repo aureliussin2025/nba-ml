@@ -63,9 +63,30 @@ predictions differ from the player's actual scoring by eight points on average.
 Both model and baseline MAE values are calculated on exactly the same test
 games.
 
-The project reports current metrics at runtime instead of hard-coding them in
-this README. This keeps the reported values consistent as the ongoing 2025-26
-season receives new games.
+### Held-out test results
+
+The following results were generated on September 4, 2026 using the four
+players selected before evaluating the model. Every value comes from the
+unseen 2025-26 season.
+
+| Player | Test games | Model MAE | Baseline MAE | MAE reduction | Reduction |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Anthony Edwards | 56 | 8.148 | 8.764 | 0.616 | 7.0% |
+| Shai Gilgeous-Alexander | 63 | 5.738 | 5.940 | 0.202 | 3.4% |
+| Devin Booker | 59 | 5.996 | 6.641 | 0.644 | 9.7% |
+| Jalen Brunson | 69 | 6.456 | 7.090 | 0.634 | 8.9% |
+| **All players (game-weighted)** | **247** | **6.547** | **7.069** | **0.522** | **7.4%** |
+
+The regression achieved a lower MAE than the rolling baseline for all four
+players. Across all 247 test games, it reduced the average error by 0.522
+points per game, or 7.4%. It also produced a smaller absolute error than the
+baseline in 136 of 247 individual games (55.1%).
+
+This is a modest but consistent improvement for the selected players. It
+suggests that combining recent scoring, time since the player's previous
+appearance, and game location adds some predictive value beyond the five-game
+average alone. It does not establish statistical significance or guarantee
+that the result generalises to other player types.
 
 ![Anthony Edwards actual points, regression predictions, and rolling-average baseline](actual_vs_predicted.png)
 
